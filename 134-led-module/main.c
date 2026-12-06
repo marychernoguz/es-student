@@ -2,6 +2,7 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include "led.h"
+#include "logging/log.h"
 
 // const uint LED_PIN = 25;
 const uint BUTTON_PIN = 15;
@@ -23,6 +24,10 @@ void handle_command(int command)
     else if (command == 'd')
     {
         led_set(false);
+    }
+    else if (command == 'v')
+    {
+        log_version();
     }
     else
     {
@@ -64,6 +69,7 @@ int main()
             continue;
         }
 
+        LOG_DBG("got %c\n", command);
         handle_command(command);
     }
 
