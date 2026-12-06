@@ -3,7 +3,7 @@
 #include "hardware/gpio.h"
 #include "led.h"
 
-const uint LED_PIN = 25;
+// const uint LED_PIN = 25;
 const uint BUTTON_PIN = 15;
 const uint DEBOUNCE_MS = 20;
 
@@ -13,12 +13,6 @@ bool get_button_debounce(uint pin)
     sleep_ms(DEBOUNCE_MS);
     return state && gpio_get(pin);
 }
-
-// void set_led(bool on)
-// {
-//     gpio_put(LED_PIN, on);
-//     printf("led %s\n", on ? "on" : "off");
-// }
 
 void handle_command(int command)
 {
@@ -48,7 +42,7 @@ int main()
     gpio_set_dir(BUTTON_PIN, GPIO_IN);
     gpio_pull_up(BUTTON_PIN);
 
-    bool led = false;
+    // bool led = false;
     bool previous = false;
 
     while (1)
