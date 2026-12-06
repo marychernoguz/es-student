@@ -5,7 +5,6 @@
 
 const uint LED_PIN = 25;
 const uint BUTTON_PIN = 15;
-
 const uint DEBOUNCE_MS = 20;
 
 bool get_button_debounce(uint pin)
@@ -23,6 +22,8 @@ void set_led(bool on)
 
 int main()
 {
+    stdio_init_all();
+
     gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT);
 
@@ -40,7 +41,8 @@ int main()
         if (previous == true && current == false)
         {
             led = !led;
-            gpio_put(LED_PIN, led);
+            // gpio_put(LED_PIN, led);
+            set_led(led);
         }
 
         previous = current;
